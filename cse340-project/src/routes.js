@@ -2,7 +2,25 @@
 import express from "express";
 import { validationResult } from "express-validator";
 
-import { buildHome } from "./controllers/index.js";
+import {
+    buildHome,
+    buildDashboard
+} from "./controllers/index.js";
+
+import {
+    buildRegister,
+    registerAccount,
+    buildLogin,
+    loginAccount,
+    logoutAccount
+} from "./controllers/account.js";
+
+import { buildUsers } from "./controllers/users.js";
+
+import {
+    requireLogin,
+    requireRole
+} from "./middleware/authenticate.js";
 
 import {
     buildOrganizations,
@@ -40,6 +58,7 @@ import {
     categoryRules,
     projectCategoryRules
 } from "./middleware/validators.js";
+
 import {
     triggerError,
     pageNotFound,
@@ -56,60 +75,117 @@ const handleValidationErrors = (req, res, next) => {
         return next();
     }
 
-    // Store validation messages and submitted form data
     req.flash("error", errors.array().map(error => error.msg));
     req.flash("oldInput", req.body);
 
-    // Return to the corresponding form
     return res.redirect(req.originalUrl);
 };
 
 // Home
 router.get("/", buildHome);
 
+// Account routes
+router.get("/account/register", buildRegister);
+router.post("/account/register", registerAccount);
+
+router.get("/account/login", buildLogin);
+router.post("/account/login", loginAccount);
+
+router.get("/account/logout", requireLogin, logoutAccount);
+
+// Dashboard - logged-in users only
+router.get("/dashboard", requireLogin, buildDashboard);
+
+// Users - administrators only
+router.get("/users", requireLogin, requireRole("admin"), buildUsers);
+
 // Organizations
 router.get("/organizations", buildOrganizations);
 router.get("/organization/:id", showOrganizationDetailsPage);
 
-router.get("/new-organization", buildNewOrganization);
+// Create organization - admin only
+router.get(
+    "/new-organization",
+    requireLogin,
+    requireRole("admin"),
+    buildNewOrganization
+);
+
 router.post(
     "/new-organization",
+    requireLogin,
+    requireRole("admin"),
     organizationCreateRules,
     handleValidationErrors,
     createNewOrganization
 );
 
-router.get("/edit-organization/:id", buildEditOrganization);
+// Edit organization - admin only
+router.get(
+    "/edit-organization/:id",
+    requireLogin,
+    requireRole("admin"),
+    buildEditOrganization
+);
+
 router.post(
     "/edit-organization/:id",
+    requireLogin,
+    requireRole("admin"),
     organizationUpdateRules,
     handleValidationErrors,
     updateOrganizationDetails
 );
 
 // Projects
-router.get("/projects", buildProjects);
+router.get(
+    "/project/:id/categories",
+    requireLogin,
+    requireRole("admin"),
+    buildProjectCategories
+);
 router.get("/project/:id", showProjectDetailsPage);
-
 router.get("/project/:id/categories", buildProjectCategories);
+
+// Update project categories - admin only
 router.post(
     "/project/:id/categories",
+    requireLogin,
+    requireRole("admin"),
     projectCategoryRules,
     handleValidationErrors,
     updateProjectCategoriesController
 );
 
-router.get("/new-project", buildNewProject);
+// Create project - admin only
+router.get(
+    "/new-project",
+    requireLogin,
+    requireRole("admin"),
+    buildNewProject
+);
+
 router.post(
     "/new-project",
+    requireLogin,
+    requireRole("admin"),
     projectRules,
     handleValidationErrors,
     createNewProject
 );
 
-router.get("/edit-project/:id", buildEditProject);
+// Edit project - admin only
+router.get(
+    "/edit-project/:id",
+    requireLogin,
+    requireRole("admin"),
+    buildEditProject
+);
+
 router.post(
     "/edit-project/:id",
+    requireLogin,
+    requireRole("admin"),
     projectRules,
     handleValidationErrors,
     updateProjectDetails
@@ -118,17 +194,35 @@ router.post(
 // Categories
 router.get("/categories", buildCategories);
 
-router.get("/new-category", buildNewCategory);
+// Create category - admin only
+router.get(
+    "/new-category",
+    requireLogin,
+    requireRole("admin"),
+    buildNewCategory
+);
+
 router.post(
     "/new-category",
+    requireLogin,
+    requireRole("admin"),
     categoryRules,
     handleValidationErrors,
     createNewCategory
 );
 
-router.get("/edit-category/:id", buildEditCategory);
+// Edit category - admin only
+router.get(
+    "/edit-category/:id",
+    requireLogin,
+    requireRole("admin"),
+    buildEditCategory
+);
+
 router.post(
     "/edit-category/:id",
+    requireLogin,
+    requireRole("admin"),
     categoryRules,
     handleValidationErrors,
     updateCategoryDetails

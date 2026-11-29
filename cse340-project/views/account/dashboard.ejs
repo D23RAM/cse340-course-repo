@@ -1,0 +1,38 @@
+
+<%- include("../partials/header", { title: title }) %>
+
+<section class="section">
+    <div class="container">
+        <p class="eyebrow">ACCOUNT OVERVIEW</p>
+        <h1>Welcome, <%= user.first_name %>!</h1>
+
+        <p>
+            Welcome to your Community Connect dashboard.
+            Manage your account and explore community opportunities.
+        </p>
+
+        <div class="card-grid">
+            <article class="info-card">
+                <h2>Organizations</h2>
+                <p>Explore community organizations.</p>
+                <a href="/organizations" class="text-link">View organizations</a>
+            </article>
+
+            <article class="info-card">
+                <h2>Projects</h2>
+                <p>Discover community service projects.</p>
+                <a href="/projects" class="text-link">View projects</a>
+            </article>
+
+            <% if (user.role === "admin") { %>
+                <article class="info-card">
+                    <h2>User Management</h2>
+                    <p>View all registered users and their roles.</p>
+                    <a href="/users" class="text-link">Manage users</a>
+                </article>
+            <% } %>
+        </div>
+    </div>
+</section>
+
+<%- include("../partials/footer") %>

@@ -25,14 +25,17 @@
         <p class="eyebrow">MAKE AN IMPACT</p>
         <h2>Upcoming Service Projects</h2>
 
-        <div class="section-heading">
-            <a href="/new-project" class="btn">
-                + Create New Project
-            </a>
-        </div>
+        <% if (user && user.role === "admin") { %>
+            <div class="section-heading">
+                <a href="/new-project" class="btn">
+                    + Create New Project
+                </a>
+            </div>
+        <% } %>
 
         <div class="card-grid">
             <% if (projects && projects.length > 0) { %>
+
                 <% projects.forEach(project => { %>
                     <article class="info-card">
 
@@ -66,15 +69,18 @@
                             <%= project.location %>
                         </p>
 
-                        <a
-                            href="/edit-project/<%= project.project_id %>"
-                            class="btn"
-                        >
-                            Edit Project
-                        </a>
+                        <% if (user && user.role === "admin") { %>
+                            <a
+                                href="/edit-project/<%= project.project_id %>"
+                                class="btn"
+                            >
+                                Edit Project
+                            </a>
+                        <% } %>
 
                     </article>
                 <% }) %>
+
             <% } else { %>
                 <p>No upcoming service projects are currently available.</p>
             <% } %>

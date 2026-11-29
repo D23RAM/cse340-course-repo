@@ -1,0 +1,49 @@
+
+<%- include("partials/header", { title: title }) %>
+
+<section class="section">
+    <div class="container">
+        <p class="eyebrow">ADMINISTRATION</p>
+        <h1>Registered Users</h1>
+
+        <p>View all accounts registered in Community Connect.</p>
+
+        <% if (messages?.error?.length) { %>
+            <% messages.error.forEach(message => { %>
+                <p class="form-error"><%= message %></p>
+            <% }) %>
+        <% } %>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% if (users.length > 0) { %>
+                        <% users.forEach(user => { %>
+                            <tr>
+                                <td><%= user.first_name %> <%= user.last_name %></td>
+                                <td><%= user.email %></td>
+                                <td><%= user.role %></td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="3">No registered users found.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/dashboard" class="text-link">Back to Dashboard</a>
+    </div>
+</section>
+
+<%- include("partials/footer") %>

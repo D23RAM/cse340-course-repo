@@ -5,7 +5,9 @@
     <div class="container">
         <p class="eyebrow">EXPLORE YOUR INTERESTS</p>
         <h1>Service Categories</h1>
-        <p>Find a cause that matters to you and discover how you can help.</p>
+        <p>
+            Find a cause that matters to you and discover how you can help.
+        </p>
     </div>
 </section>
 
@@ -20,14 +22,21 @@
             </div>
         <% } %>
 
-        <div class="section-heading">
-            <a href="/new-category" class="btn">+ Create New Category</a>
-        </div>
+        <% if (user && user.role === "admin") { %>
+            <div class="section-heading">
+                <a href="/new-category" class="btn">
+                    + Create New Category
+                </a>
+            </div>
+        <% } %>
 
         <div class="card-grid">
+
             <% if (categories && categories.length > 0) { %>
+
                 <% categories.forEach((category, index) => { %>
                     <article class="info-card">
+
                         <div class="card-icon">
                             <%= String(index + 1).padStart(2, '0') %>
                         </div>
@@ -38,18 +47,25 @@
                             </a>
                         </h3>
 
-                        <a href="/edit-category/<%= category.category_id %>" class="btn">
-                            Edit Category
-                        </a>
+                        <% if (user && user.role === "admin") { %>
+                            <a
+                                href="/edit-category/<%= category.category_id %>"
+                                class="btn"
+                            >
+                                Edit Category
+                            </a>
+                        <% } %>
+
                     </article>
                 <% }) %>
+
             <% } else { %>
                 <p>No categories have been added yet.</p>
             <% } %>
+
         </div>
 
     </div>
 </section>
 
 <%- include("partials/footer") %>
-

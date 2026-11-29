@@ -52,8 +52,10 @@ app.use(session({
 app.use(flash());
 
 // Make flash messages available to EJS templates
+// Make user and flash messages available to EJS templates
 app.use((req, res, next) => {
     res.locals.messages = req.flash();
+    res.locals.user = req.session.user || null;
     next();
 });
 

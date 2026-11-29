@@ -29,11 +29,13 @@
             Here are our partner organizations:
         </p>
 
-        <div class="section-heading">
-            <a href="/new-organization" class="btn">
-                + Create New Organization
-            </a>
-        </div>
+        <% if (user && user.role === "admin") { %>
+            <div class="section-heading">
+                <a href="/new-organization" class="btn">
+                    + Create New Organization
+                </a>
+            </div>
+        <% } %>
 
         <div class="card-grid">
             <% if (organizations && organizations.length > 0) { %>
@@ -72,12 +74,14 @@
                             </a>
                         </p>
 
-                        <a
-                            href="/edit-organization/<%= organization.organization_id %>"
-                            class="btn"
-                        >
-                            Edit Organization
-                        </a>
+                        <% if (user && user.role === "admin") { %>
+                            <a
+                                href="/edit-organization/<%= organization.organization_id %>"
+                                class="btn"
+                            >
+                                Edit Organization
+                            </a>
+                        <% } %>
 
                     </article>
                 <% }) %>
