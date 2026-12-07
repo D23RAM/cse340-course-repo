@@ -60,27 +60,58 @@
                 <% } %>
             </div>
 
-            <div class="project-actions">
+            
+<div class="project-actions">
 
-                <% if (user && user.role === "admin") { %>
-                    <a
-                        href="/edit-project/<%= project.project_id %>"
-                        class="btn"
-                    >
-                        Edit Project
-                    </a>
+    <% if (user) { %>
 
-                    <a
-                        href="/project/<%= project.project_id %>/categories"
-                        class="btn"
-                    >
-                        Manage Categories
-                    </a>
-                <% } %>
+        <% if (isVolunteer) { %>
+            <p>
+                <strong>You are volunteering for this project!</strong>
+            </p>
 
-                <a href="/projects">Back to Upcoming Projects</a>
+            <form
+                action="/project/<%= project.project_id %>/volunteer/remove"
+                method="POST"
+            >
+                <button type="submit" class="btn">
+                    Remove Me as Volunteer
+                </button>
+            </form>
 
-            </div>
+        <% } else { %>
+            <form
+                action="/project/<%= project.project_id %>/volunteer"
+                method="POST"
+            >
+                <button type="submit" class="btn">
+                    Volunteer for This Project
+                </button>
+            </form>
+        <% } %>
+
+    <% } %>
+
+    <% if (user && user.role === "admin") { %>
+        <a
+            href="/edit-project/<%= project.project_id %>"
+            class="btn"
+        >
+            Edit Project
+        </a>
+
+        <a
+            href="/project/<%= project.project_id %>/categories"
+            class="btn"
+        >
+            Manage Categories
+        </a>
+    <% } %>
+
+    <a href="/projects">Back to Upcoming Projects</a>
+
+   </div>
+
 
         </div>
     </div>

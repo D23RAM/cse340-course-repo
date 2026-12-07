@@ -1,37 +1,94 @@
-
 <%- include("../partials/header", { title: title }) %>
 
-<section class="section">
-    <div class="container">
-        <h1>Create an Account</h1>
-        <p>Join Community Connect and discover opportunities to help your community.</p>
+<section class="section auth-page">
+    <div class="container auth-container">
+        <div class="auth-card">
+            <div class="auth-heading">
+                <h1>Create an Account</h1>
+                <p>Join Community Connect and discover opportunities to help your community.</p>
+            </div>
 
-        <% if (messages?.error?.length) { %>
-            <% messages.error.forEach(message => { %>
-                <p class="form-error"><%= message %></p>
-            <% }) %>
-        <% } %>
+            <% if (messages?.error?.length) { %>
+                <div class="auth-alert auth-alert-error" role="alert">
+                    <% messages.error.forEach(message => { %>
+                        <p><%= message %></p>
+                    <% }) %>
+                </div>
+            <% } %>
 
-        <form action="/account/register" method="POST">
-            <label for="first_name">First Name</label>
-            <input type="text" id="first_name" name="first_name" required>
+            <form action="/account/register" method="POST" class="auth-form">
+                <div class="form-group">
+                    <label for="first_name">First Name</label>
+                    <input
+                        type="text"
+                        id="first_name"
+                        name="first_name"
+                        autocomplete="given-name"
+                        placeholder="Enter your first name"
+                        required
+                    >
+                </div>
 
-            <label for="last_name">Last Name</label>
-            <input type="text" id="last_name" name="last_name" required>
+                <div class="form-group">
+                    <label for="last_name">Last Name</label>
+                    <input
+                        type="text"
+                        id="last_name"
+                        name="last_name"
+                        autocomplete="family-name"
+                        placeholder="Enter your last name"
+                        required
+                    >
+                </div>
 
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
 
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" minlength="8" required>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        placeholder="At least 8 characters"
+                        required
+                    >
+                </div>
 
-            <label for="confirm_password">Confirm Password</label>
-            <input type="password" id="confirm_password" name="confirm_password" minlength="8" required>
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        placeholder="Confirm your password"
+                        required
+                    >
+                </div>
 
-            <button type="submit" class="btn btn-primary">Register</button>
-        </form>
+                <button type="submit" class="btn btn-primary auth-submit">
+                    Register
+                </button>
+            </form>
 
-        <p>Already have an account? <a href="/account/login">Log in</a></p>
+            <p class="auth-footer">
+                Already have an account?
+                <a href="/account/login">Log in</a>
+            </p>
+        </div>
     </div>
 </section>
 

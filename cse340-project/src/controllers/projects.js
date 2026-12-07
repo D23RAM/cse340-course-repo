@@ -3,9 +3,11 @@ import {
     getUpcomingProjects,
     getProjectDetails,
     createProject,
-    updateProject
+    updateProject,
+    addVolunteer,
+    removeVolunteer,
+    isUserVolunteer
 } from "../models/projects.js";
-
 import {
     getCategoriesByProjectId,
     getAllCategories,
@@ -33,6 +35,8 @@ const buildProjects = async (req, res, next) => {
 };
 
 // Display details for one service project
+
+// Display details for one service project
 const showProjectDetailsPage = async (req, res, next) => {
     try {
         const id = req.params.id;
@@ -46,15 +50,83 @@ const showProjectDetailsPage = async (req, res, next) => {
 
         const categories = await getCategoriesByProjectId(id);
 
+        let isVolunteer = false;
+
+        // Check volunteer status only if the user is logged in
+        if (req.session.user) {
+            isVolunteer = await isUserVolunteer(
+                req.session.user.user_id,
+                id
+            );
+        }
+
         res.render("project", {
             title: project.title,
             project,
-            categories
+            categories,
+            isVolunteer
         });
     } catch (error) {
         next(error);
     }
 };
+
+// Register the logged-in user as a volunteer
+const volunteerForProject = async (req, res, next) => {
+    try {
+        const projectId = req.params.id;
+        const userId = req.session.user.user_id;
+
+        if (!/^\d+$/.test(projectId)) {
+            return res.status(400).send("Invalid project ID.");
+        }
+
+        const project = await getProjectDetails(projectId);
+
+        if (!project) {
+            return res.status(404).render("404", {
+                title: "Project Not Found"
+            });
+        }
+
+        await addVolunteer(userId, projectId);
+
+        req.flash("success", "You are now volunteering for this project.");
+
+        return res.redirect(`/project/${projectId}`);
+    } catch (error) {
+        next(error);
+    }
+};
+
+// Remove the logged-in user as a volunteer
+const removeVolunteerFromProject = async (req, res, next) => {
+    try {
+        const projectId = req.params.id;
+        const userId = req.session.user.user_id;
+
+        if (!/^\d+$/.test(projectId)) {
+            return res.status(400).send("Invalid project ID.");
+        }
+
+        const project = await getProjectDetails(projectId);
+
+        if (!project) {
+            return res.status(404).render("404", {
+                title: "Project Not Found"
+            });
+        }
+
+        await removeVolunteer(userId, projectId);
+
+        req.flash("success", "You are no longer volunteering for this project.");
+
+        return res.redirect(`/project/${projectId}`);
+    } catch (error) {
+        next(error);
+    }
+};
+
 
 // Display the category assignment form
 
@@ -258,6 +330,7 @@ const updateProjectDetails = async (req, res, next) => {
     }
 };
 
+
 export {
     buildProjects,
     showProjectDetailsPage,
@@ -266,5 +339,8 @@ export {
     buildNewProject,
     createNewProject,
     buildEditProject,
-    updateProjectDetails
+    updateProjectDetails,
+    volunteerForProject,
+    removeVolunteerFromProject
 };
+

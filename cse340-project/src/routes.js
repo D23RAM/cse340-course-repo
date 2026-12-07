@@ -39,7 +39,9 @@ import {
     buildNewProject,
     createNewProject,
     buildEditProject,
-    updateProjectDetails
+    updateProjectDetails,
+    volunteerForProject,
+    removeVolunteerFromProject
 } from "./controllers/projects.js";
 
 import {
@@ -93,7 +95,7 @@ router.post("/account/login", loginAccount);
 
 router.get("/account/logout", requireLogin, logoutAccount);
 
-// Dashboard - logged-in users only
+// Dashboard
 router.get("/dashboard", requireLogin, buildDashboard);
 
 // Users - administrators only
@@ -138,14 +140,30 @@ router.post(
 );
 
 // Projects
+router.get("/projects", buildProjects);
+
 router.get(
     "/project/:id/categories",
     requireLogin,
     requireRole("admin"),
     buildProjectCategories
 );
+
 router.get("/project/:id", showProjectDetailsPage);
-router.get("/project/:id/categories", buildProjectCategories);
+
+// Volunteer for a project - logged-in users only
+router.post(
+    "/project/:id/volunteer",
+    requireLogin,
+    volunteerForProject
+);
+
+// Remove volunteer registration - logged-in users only
+router.post(
+    "/project/:id/volunteer/remove",
+    requireLogin,
+    removeVolunteerFromProject
+);
 
 // Update project categories - admin only
 router.post(
@@ -228,6 +246,7 @@ router.post(
     updateCategoryDetails
 );
 
+// Category details
 router.get("/category/:id", showCategoryDetailsPage);
 
 // Test error route
